@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prasanth Kumar GS - Instructional Designer Portfolio</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            --color-primary: #1E3A8A;
+            --color-primary-light: #3B82F6;
+            --color-white: #FFFFFF;
+            --color-gray-light: #F3F4F6;
+            --color-gray-medium: #6B7280;
+            --color-gray-dark: #1F2937;
+            --color-text: #111827;
+            --color-bg: #FFFFFF;
+            --color-surface: #F9FAFB;
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--color-white);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--color-gray-medium);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--space-xl);
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary-light);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: var(--color-white);
+            padding: var(--space-3xl) var(--space-xl);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-2xl);
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: var(--space-3xl) var(--space-xl);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--color-gray-medium);
+            margin-bottom: var(--space-2xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: var(--radius-full);
+            border: 5px solid var(--color-primary);
+            background: var(--color-gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--color-primary);
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-gray-dark);
+            margin-bottom: var(--space-lg);
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .achievement-item {
+            background: var(--color-gray-light);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            text-align: center;
+            border-left: 4px solid var(--color-primary-light);
+        }
+
+        .achievement-item strong {
+            color: var(--color-primary);
+            font-size: 1.125rem;
+        }
+
+        .contact-info {
+            margin-top: var(--space-xl);
+            padding: var(--space-lg);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-gray-light);
+        }
+
+        .contact-info p {
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .contact-info a {
+            color: var(--color-primary-light);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Competencies Grid */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .competency-card {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-gray-light);
+        }
+
+        .competency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .competency-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-size: 1.5rem;
+            color: var(--color-white);
+        }
+
+        .competency-card h3 {
+            font-size: 1.125rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Product Types */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .product-card {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--color-primary-light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-left-color: var(--color-primary);
+        }
+
+        .product-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .product-card p {
+            color: var(--color-gray-medium);
+            line-height: 1.6;
+        }
+
+        /* Technical Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-2xl);
+        }
+
+        .skill-category {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-lg);
+            text-align: center;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .skill-tag {
+            background: var(--color-gray-light);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            color: var(--color-text);
+            border: 1px solid var(--color-gray-medium);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--color-primary-light);
+            color: var(--color-white);
+            border-color: var(--color-primary-light);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .project-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-gray-light);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: var(--color-white);
+            padding: var(--space-xl);
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .project-body {
+            padding: var(--space-xl);
+        }
+
+        .project-body p {
+            color: var(--color-gray-dark);
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+        }
+
+        .project-tools {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+            font-size: 0.875rem;
+        }
+
+        .project-tools strong {
+            color: var(--color-primary);
+        }
+
+        .project-outcome {
+            background: var(--color-gray-light);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            border-left: 3px solid var(--color-primary-light);
+        }
+
+        .project-outcome strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Awards Section */
+        .awards-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .award-item {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: all 0.3s ease;
+        }
+
+        .award-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .award-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .award-item p {
+            font-size: 1.125rem;
+            color: var(--color-text);
+            margin: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .testimonial-card {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--color-primary-light);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--color-gray-dark);
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+        }
+
+        .contact-form {
+            background: var(--color-white);
+            padding: var(--space-2xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid var(--color-gray-medium);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family-base);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-message {
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+            display: none;
+        }
+
+        .form-message.success {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #10B981;
+        }
+
+        .form-message.error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #EF4444;
+        }
+
+        .contact-details {
+            background: var(--color-white);
+            padding: var(--space-2xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-details h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .contact-item-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            flex-shrink: 0;
+        }
+
+        .contact-item-content p {
+            margin: 0;
+        }
+
+        .contact-item-content strong {
+            display: block;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--space-2xl) var(--space-xl);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-tagline {
+            margin-top: var(--space-md);
+            opacity: 0.9;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.25rem;
+            }
+
+            .logo p {
+                font-size: 0.625rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--color-white);
+                flex-direction: column;
+                padding: var(--space-xl);
+                box-shadow: var(--shadow-lg);
+                transition: left 0.3s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.125rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <h1>Prasanth Kumar GS</h1>
+                <p>Instructional Designer | eLearning Developer | Training Specialist</p>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Transforming Learning Experiences with 14+ Years of Expertise</h2>
+            <p>Creating impactful eLearning solutions that drive measurable results</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Portfolio</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="profile-photo">PK</div>
+            </div>
+            <div class="about-text">
+                <h3>Results-Driven Instructional Designer</h3>
+                <p>Results-driven Instructional Designer with over 14 years of experience creating impactful eLearning solutions and training programs for Fortune 500 clients. Brandon Hall Excellence Award winner with expertise in ADDIE methodology, stakeholder collaboration, and leading authoring tools. Passionate about designing engaging learning experiences that drive measurable improvements in learner engagement and performance.</p>
+                
+                <div class="achievements">
+                    <div class="achievement-item">
+                        <strong>14+</strong><br>Years of Experience
+                    </div>
+                    <div class="achievement-item">
+                        <strong>200+</strong><br>eLearning Modules Developed
+                    </div>
+                    <div class="achievement-item">
+                        <strong>Multiple</strong><br>Brandon Hall Awards
+                    </div>
+                    <div class="achievement-item">
+                        <strong>25-30%</strong><br>Increase in Engagement
+                    </div>
+                    <div class="achievement-item">
+                        <strong>5-8</strong><br>Team Members Led
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <p><strong>📍 Location:</strong> Bangalore, India</p>
+                    <p><strong>📧 Email:</strong> <a href="mailto:Prashanth_kumar@msn.com">Prashanth_kumar@msn.com</a></p>
+                    <p><strong>📱 Phone:</strong> <a href="tel:+919591080026">+91 9591080026</a></p>
+                    <p><strong>💼 LinkedIn:</strong> <a href="https://linkedin.com/in/prashanthkumargs" target="_blank">linkedin.com/in/prashanthkumargs</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies Section -->
+    <section id="competencies">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="competencies-grid">
+            <div class="competency-card">
+                <div class="competency-icon">📚</div>
+                <h3>Instructional Design (ADDIE)</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">💻</div>
+                <h3>eLearning Development</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">📊</div>
+                <h3>Project Management</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">🤝</div>
+                <h3>Stakeholder Management</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">🔍</div>
+                <h3>Training Needs Analysis</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">👥</div>
+                <h3>People Management</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">✍️</div>
+                <h3>Content Development</h3>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">🎯</div>
+                <h3>Recruitment</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Types Section -->
+    <section id="product-types">
+        <h2 class="section-title">Learning Solutions I Create</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3>eLearning Modules</h3>
+                <p>Interactive self-paced digital learning experiences</p>
+            </div>
+            <div class="product-card">
+                <h3>Blended Learning Programs</h3>
+                <p>Comprehensive solutions combining multiple delivery methods</p>
+            </div>
+            <div class="product-card">
+                <h3>Virtual Instructor-Led Training (vILT)</h3>
+                <p>Live online training sessions with expert facilitation</p>
+            </div>
+            <div class="product-card">
+                <h3>Instructor-Led Training (ILT)</h3>
+                <p>Face-to-face classroom training programs</p>
+            </div>
+            <div class="product-card">
+                <h3>Application Simulations</h3>
+                <p>Hands-on software training simulations</p>
+            </div>
+            <div class="product-card">
+                <h3>Quick Reference Guides (QRGs)</h3>
+                <p>Concise job aids for quick task completion</p>
+            </div>
+            <div class="product-card">
+                <h3>User Guides</h3>
+                <p>Comprehensive documentation for system navigation</p>
+            </div>
+            <div class="product-card">
+                <h3>Job Aids</h3>
+                <p>Performance support tools for workplace tasks</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technology Toolkit</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Authoring Tools</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Articulate Storyline</span>
+                    <span class="skill-tag">Articulate Rise</span>
+                    <span class="skill-tag">Adobe Captivate</span>
+                    <span class="skill-tag">Camtasia</span>
+                    <span class="skill-tag">Lectora</span>
+                    <span class="skill-tag">Vyond</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>AI Tools</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Canva</span>
+                    <span class="skill-tag">Wellsaid Labs</span>
+                    <span class="skill-tag">Microsoft Azure</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>LMS &amp; Systems</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">SAP</span>
+                    <span class="skill-tag">Workday</span>
+                    <span class="skill-tag">Cornerstone</span>
+                    <span class="skill-tag">SABA</span>
+                    <span class="skill-tag">Moodle</span>
+                    <span class="skill-tag">Canvas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Portfolio Highlights</h2>
+        <p class="section-subtitle">A showcase of impactful learning solutions I've designed and developed</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>SAP Training Program</h3>
+                </div>
+                <div class="project-body">
+                    <p>Comprehensive eLearning program for SAP PowerDesigner and EHS compliance supporting SAP HANA integrations</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Articulate Storyline, SAP</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>Improved user adoption and reduced training time</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Compliance Training Module</h3>
+                </div>
+                <div class="project-body">
+                    <p>Interactive compliance training with scenario-based learning for Fortune 500 client</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Adobe Captivate, Vyond</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>95% completion rate and positive feedback</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Blended Learning Solution</h3>
+                </div>
+                <div class="project-body">
+                    <p>Hybrid training combining eLearning, vILT, and ILT for employee onboarding</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Articulate Rise, Camtasia</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>30% reduction in onboarding time</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Application Simulation</h3>
+                </div>
+                <div class="project-body">
+                    <p>Interactive software simulation training for enterprise application</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Adobe Captivate, Articulate Storyline</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>Increased user proficiency by 40%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Microlearning Series</h3>
+                </div>
+                <div class="project-body">
+                    <p>Bite-sized learning modules for just-in-time performance support</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Articulate Rise, Canva</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>High engagement and knowledge retention</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Leadership Development Program</h3>
+                </div>
+                <div class="project-body">
+                    <p>Comprehensive leadership training program with assessments and job aids</p>
+                    <div class="project-tools">
+                        <strong>Tools:</strong>
+                        <span>Lectora, Vyond</span>
+                    </div>
+                    <div class="project-outcome">
+                        <strong>Outcome:</strong>
+                        <p>Brandon Hall Excellence Award Winner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards">
+        <h2 class="section-title">Awards &amp; Recognition</h2>
+        <div class="awards-list">
+            <div class="award-item">
+                <div class="award-icon">🏆</div>
+                <p>Brandon Hall HCM Excellence Awards (Multiple Categories)</p>
+            </div>
+            <div class="award-item">
+                <div class="award-icon">⭐</div>
+                <p>Emerging Team Lead Award, Accenture Solutions Pvt Ltd</p>
+            </div>
+            <div class="award-item">
+                <div class="award-icon">💡</div>
+                <p>Star Innovator Award, Accenture Solutions Pvt Ltd</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2 class="section-title">Client Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Prasanth's ability to understand complex business requirements and translate them into engaging learning experiences is exceptional. His work has significantly improved our training outcomes."</p>
+                <p class="testimonial-author">- Fortune 500 Client</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Working with Prasanth has been a game-changer for our L&amp;D initiatives. His expertise in ADDIE methodology and cutting-edge authoring tools consistently delivers results that exceed expectations."</p>
+                <p class="testimonial-author">- Learning &amp; Development Director</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Prasanth led our instructional design team with vision and dedication. His award-winning work and mentorship have elevated our entire department's capabilities."</p>
+                <p class="testimonial-author">- HR Manager, Enterprise Client</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Let's discuss how I can help transform your learning initiatives</p>
+        <div class="contact-container">
+            <div class="contact-form">
+                <div id="formMessage" class="form-message"></div>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-details">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <div class="contact-item-content">
+                        <strong>Email</strong>
+                        <p><a href="mailto:Prashanth_kumar@msn.com">Prashanth_kumar@msn.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <div class="contact-item-content">
+                        <strong>Phone</strong>
+                        <p><a href="tel:+919591080026">+91 9591080026</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <div class="contact-item-content">
+                        <strong>Location</strong>
+                        <p>Bangalore, India</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">💼</div>
+                    <div class="contact-item-content">
+                        <strong>LinkedIn</strong>
+                        <p><a href="https://linkedin.com/in/prashanthkumargs" target="_blank">linkedin.com/in/prashanthkumargs</a></p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/prashanthkumargs" target="_blank" class="social-link" title="LinkedIn">in</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2025 Prasanth Kumar GS. All rights reserved.</p>
+            <p class="footer-tagline">Designed with passion for learning excellence</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact Form Validation and Submission
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Validate form
+            if (!name || !email || !subject || !message) {
+                showMessage('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Simulate form submission (in real scenario, this would send to a server)
+            showMessage('Thank you for your message! I will get back to you soon.', 'success');
+            contactForm.reset();
+        });
+
+        function showMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.className = 'form-message ' + type;
+            formMessage.style.display = 'block';
+
+            // Hide message after 5 seconds
+            setTimeout(function() {
+                formMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        const animatedElements = document.querySelectorAll('.competency-card, .product-card, .project-card, .skill-category, .award-item, .testimonial-card');
+        animatedElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
